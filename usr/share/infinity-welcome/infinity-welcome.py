@@ -10,7 +10,7 @@ from modules.system import create_system_page
 from modules.community import create_community_page
 from pathlib import Path
 
-MARKER = Path.home() / "s.config/infinity-welcome/seen"
+MARKER = Path.home() / ".config/infinity-welcome/seen"
 if MARKER.exists():
     exit()
 MARKER.parent.mkdir(parents=True, exist_ok=True)

@@ -1,11 +1,11 @@
-NAME="Infinity Linux 2026.10 (Shadow)"
+NAME="Infinity Linux 2026.12 (Charge)"
 PRETTY_NAME="Infinity Linux"
 ID=arch
 BUILD_ID=rolling
 ANSI_COLOR="38;2;23;147;209"
-HOME_URL="https://evansogala.github.io"
+HOME_URL="https://infinity-linux-arch.github.io"
 SUPPORT_URL="https://github.com/EvansOgala"
 BUG_REPORT_URL="https://github.com/EvansOgala"
 LOGO="/inf2"
-IMAGE_ID=shadow
+IMAGE_ID=charge
 IMAGE_VERSION=20261012

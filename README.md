@@ -8,7 +8,7 @@
 [![Download infinity-linux](https://a.fsdn.com/con/app/sf-download-button)](https://sourceforge.net/projects/infinity-linux/files/latest/download)
 
 <h4> Features: </h4>
-- KDE Plasma desktop environment
+- KDE Plasma / GNOME  desktop environment
 - Calamares installer
 - NetworkManager networking
 - PipeWire audio stack
@@ -16,6 +16,9 @@
 - Plasma Vault integration
 - BIOS and UEFI boot modes
 - Large software selection included in the live environment
+
+### Please Note: login details for GNOME are live/live
+(username/password)
 
 ## Repository Layout
 etc/            System configuration
@@ -74,14 +77,6 @@ out/
 
 - SDDM
 - GDM (for GNOME)
-
-### Kernel
-
-<b>Infinity Linux uses:</b>
-
-- linux
-
-A specialized infinity linux kernel is coming soon.
 
 ### Verification
 

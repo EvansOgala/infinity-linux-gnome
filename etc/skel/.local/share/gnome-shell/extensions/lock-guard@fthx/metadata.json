@@ -9,13 +9,10 @@
     "unlock-dialog"
   ],
   "shell-version": [
-    "46",
-    "47",
-    "48",
-    "49",
-    "50"
+    "50",
+    "51"
   ],
   "url": "https://github.com/fthx/lock-guard",
   "uuid": "lock-guard@fthx",
-  "version": 7
+  "version": 8
 }

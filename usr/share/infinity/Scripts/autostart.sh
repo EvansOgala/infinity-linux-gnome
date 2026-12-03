@@ -10,9 +10,5 @@ if [ ! -f "$MARKER" ]; then
         pkexec calamares -d &
     fi
 
-    if command -v plasma-welcome >/dev/null; then
-        plasma-welcome &
-    fi
-
     touch "$MARKER"
 fi

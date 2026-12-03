@@ -3,9 +3,9 @@
 
 iso_name="Infinity_Linux"
 iso_label="INFINITY_$(date +%y%m)"
-iso_publisher="Infinity Linux Project (Anonymous_947) <https://evansogala.github.io/infinity-linux-web>"
+iso_publisher="Infinity Linux Project (RipGoku831) <https://infinity-linux-arch.github.io>"
 iso_application="Infinity Linux Live/Install Media"
-iso_version="2026.10.1-Gnome"
+iso_version="2026.12.2-Gnome"
 install_dir="infinity"
 buildmodes=('iso')
 bootmodes=('bios.syslinux'

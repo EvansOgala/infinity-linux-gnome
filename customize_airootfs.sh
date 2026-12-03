@@ -11,8 +11,8 @@ cat >> /etc/pacman.conf <<EOF
 [chaotic-aur]
 Include = /etc/pacman.d/chaotic-mirrorlist
 EOF
-pacman -Syu
+pacman -Syu --noconfirm
 flatpak install  org.gtk.Gtk3theme.adw-gtk3 org.gtk.Gtk3theme.adw-gtk3-dark
 plymouth-set-default-theme -R infinity
-pacman -Rnsc gnome-software
+pacman -Rnsc gnome-software --noconfirm
 dconf update

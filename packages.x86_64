@@ -402,8 +402,6 @@ gwenview
 gnome-calculator
 gnome-text-editor
 gnome-photos
-kcalc
-kate
 libvlc
 meld
 okular
@@ -492,10 +490,12 @@ lib32-vulkan-icd-loader
 resources
 gnome
 flatseal
+gdm-settings
 extension-manager
 komikku
 gnome-terminal-transparency
 bazaar
-infinity-gnome
+#infinity-gnome
 breeze-cursors
 adwaita-icon-theme
+chafa

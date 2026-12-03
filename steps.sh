@@ -121,7 +121,6 @@ cp -r etc/ ./ezreleng/airootfs/
 cp -r opt/ ./ezreleng/airootfs/
 cp -r usr/ ./ezreleng/airootfs/
 mkdir -p ./ezreleng/airootfs/etc/skel
-ln -sf /usr/share/infinity ./ezreleng/airootfs/etc/skel/ezarcher
 }
 
 # Set hostname
@@ -154,6 +153,7 @@ video:x:850:"${MYUSERNM}"
 storage:x:860:"${MYUSERNM}"
 optical:x:870:"${MYUSERNM}"
 sambashare:x:880:"${MYUSERNM}"
+autologin:x:969:"${MYUSERNM}"
 users:x:985:"${MYUSERNM}"
 "${MYUSERNM}":x:1010:" > ./ezreleng/airootfs/etc/group
 }
@@ -185,6 +185,7 @@ video:!*::"${MYUSERNM}"
 storage:!*::"${MYUSERNM}"
 optical:!*::"${MYUSERNM}"
 sambashare:!*::"${MYUSERNM}"
+autologin:!*::"${MYUSERNM}"
 "${MYUSERNM}":!*::" > ./ezreleng/airootfs/etc/gshadow
 }
 
