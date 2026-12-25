@@ -7,6 +7,7 @@
 
 [![Download infinity-linux](https://a.fsdn.com/con/app/sf-download-button)](https://sourceforge.net/projects/infinity-linux/files/latest/download)
 
+<img src="https://raw.githubusercontent.com/EvansOgala/infinity-linux-gnome/refs/heads/main/screenshots/gnome.png"></img>
 <h4> Features: </h4>
 - GNOME desktop environment
 - Calamares installer
@@ -17,7 +18,7 @@
 - BIOS and UEFI boot modes
 - Large software selection included in the live environment
 
-### Please Note: login details for GNOME are live/live
+<h5> Please Note: getty was</h5>
 (username/password)
 
 ## Repository Layout
