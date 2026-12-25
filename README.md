@@ -16,10 +16,8 @@
 - Flatpak support
 - Plasma Vault integration
 - BIOS and UEFI boot modes
-- Large software selection included in the live environment
 
-<h5> Please Note: getty was</h5>
-(username/password)
+<h5> Please Note: getty was used in the autologin process. DON'T TAMPER WITH IT UNLESS YOU KNOW WHAT YOU ARE DOING.</h5>
 
 ## Repository Layout
 etc/            ---- System configuration
