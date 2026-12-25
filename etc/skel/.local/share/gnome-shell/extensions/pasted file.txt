@@ -1,0 +1,2 @@
+/home/live/.local/share/gnome-shell/extension-updates/kiwimenu@kemma
+/home/live/.local/share/gnome-shell/extension-updates/restartto@tiagoporsch.github.io

@@ -16,8 +16,8 @@ export default class RestartToPreferences extends ExtensionPreferences {
         window.add(page);
 
         const group = new Adw.PreferencesGroup({
-          title: _('Blacklist'),
-          description: _('Hide boot entries'),
+          title: _('Boot Entries'),
+          description: _('Show boot entries in the menu'),
         });
         page.add(group);
 
@@ -26,21 +26,21 @@ export default class RestartToPreferences extends ExtensionPreferences {
         window._settings = settings;
 
         // Available and blacklisted entries
-        const entries = Array.from((await getBootEntries()).values());
+        const entries = Array.from((await getBootEntries().catch(() => new Map())).values());
         const blacklist = settings.get_strv('blacklist');
 
         // Create one settings row for each entry
         for (const entry of ['UEFI'].concat(entries)) {
             const row = new Adw.SwitchRow({
                 title: entry,
-                active: blacklist.includes(entry),
+                active: !blacklist.includes(entry),
             });
             row.connect('notify::active', () => {
                 const updated = new Set(settings.get_strv('blacklist'));
                 if (row.active) {
-                    updated.add(entry);
-                } else {
                     updated.delete(entry);
+                } else {
+                    updated.add(entry);
                 }
                 settings.set_strv('blacklist', Array.from(updated));
             });

@@ -1,4 +1,4 @@
-NAME="Infinity Linux 2026.12 (Charge)"
+NAME="Infinity Linux 2027.1 (Rebirth)"
 PRETTY_NAME="Infinity Linux"
 ID=arch
 BUILD_ID=rolling
@@ -7,5 +7,5 @@ HOME_URL="https://infinity-linux-arch.github.io"
 SUPPORT_URL="https://github.com/EvansOgala"
 BUG_REPORT_URL="https://github.com/EvansOgala"
 LOGO="/inf2"
-IMAGE_ID=charge
-IMAGE_VERSION=20261012
+IMAGE_ID=rebirth
+IMAGE_VERSION=20270101

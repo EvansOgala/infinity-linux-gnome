@@ -1,0 +1,112 @@
+[Plymouth Theme]
+Name[be]=INFINITY-BGRT
+Name[cs]=INFINITY-BGRT
+Name[da]=INFINITY-BGRT
+Name[de]=INFINITY-BGRT
+Name[eo]=INFINITY-BGRT
+Name[es]=INFINITY-BGRT
+Name[eu]=INFINITY-BGRT
+Name[fr]=INFINITY-BGRT
+Name[fur]=INFINITY-BGRT
+Name[hi]=INFINITY-BGRT
+Name[hr]=INFINITY-BGRT
+Name[hu]=INFINITY-BGRT
+Name[id]=INFINITY-BGRT
+Name[it]=INFINITY-BGRT
+Name[lt]=INFINITY-BGRT
+Name[ka]=INFINITY-BGRT
+Name[nl]=INFINITY-BGRT
+Name[pa]=INFINITY-BGRT
+Name[pl]=INFINITY-BGRT
+Name[pt_BR]=INFINITY-BGRT
+Name[pt]=INFINITY-BGRT
+Name[ro]=INFINITY-BGRT
+Name[ru]=INFINITY-BGRT
+Name[sk]=INFINITY-BGRT
+Name[sr]=INFINITY-BGRT
+Name[sv]=INFINITY-BGRT
+Name[tr]=INFINITY-BGRT
+Name[uk]=INFINITY-BGRT
+Name[zh_CN]=INFINITY-BGRT
+Name[zh_TW]=INFINITY-BGRT
+Name[ms]=INFINITY-BGRT
+Name[he]=INFINITY-BGRT
+Name[fa]=INFINITY-BGRT
+Name[fi]=INFINITY-BGRT
+Name[ie]=INFINITY-BGRT
+Name[gl]=INFINITY-BGRT
+Name[cy]=INFINITY-BGRT
+Name[kab]=INFINITY-BGRT
+Name[kk]=INFINITY-BGRT
+Name[sl]=INFINITY-BGRT
+Name[el]=INFINITY-BGRT
+Name[ca]=INFINITY-BGRT
+Name[ar]=INFINITY-BGRT
+Name[et]=INFINITY-BGRT
+Name[ko]=INFINITY-BGRT
+Name[bg]=INFINITY-BGRT
+Name=INFINITY-BGRT
+Description=Jimmac's spinner theme using the ACPI BGRT graphics as background
+ModuleName=two-step
+
+[two-step]
+Font=Adwaita Sans 12
+TitleFont=Adwaita Sans Light 30
+MonospaceFont=Adwaita Mono 12
+ImageDir=/usr/share/plymouth/themes//infinityspin
+DialogHorizontalAlignment=.5
+DialogVerticalAlignment=.382
+TitleHorizontalAlignment=.5
+TitleVerticalAlignment=.382
+HorizontalAlignment=.5
+VerticalAlignment=.7
+WatermarkHorizontalAlignment=.5
+WatermarkVerticalAlignment=.96
+Transition=none
+TransitionDuration=0.0
+BackgroundStartColor=0x000000
+BackgroundEndColor=0x000000
+ProgressBarBackgroundColor=0x606060
+ProgressBarForegroundColor=0xffffff
+DialogClearsFirmwareBackground=true
+MessageBelowAnimation=true
+
+[boot-up]
+UseEndAnimation=false
+UseFirmwareBackground=true
+
+[shutdown]
+UseEndAnimation=false
+UseFirmwareBackground=true
+
+[reboot]
+UseEndAnimation=false
+UseFirmwareBackground=true
+
+[updates]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Installing Updates...
+SubTitle=Do not turn off your computer
+
+[system-upgrade]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Upgrading System...
+SubTitle=Do not turn off your computer
+
+[firmware-upgrade]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Upgrading Firmware...
+SubTitle=Do not turn off your computer
+
+[system-reset]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Resetting System...
+SubTitle=Do not turn off your computer

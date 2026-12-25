@@ -14,50 +14,6 @@ import {Extension, gettext as _, pgettext} from 'resource:///org/gnome/shell/ext
 
 const OsdWindowManager = Main.osdWindowManager;
 
-// A background blur only repaints the area Clutter thinks is damaged, and the
-// OSD does not move, so the blurred pixels stay as they were the moment the
-// popup appeared. Turning clipped redraws off is what makes the blur track
-// what is behind it — the same switch Blur My Shell calls "hacks level 2".
-//
-// Mutter 18 (GNOME 50) removed meta_add_clutter_debug_flags() and its pair;
-// the switches now sit on Clutter itself, and the getter hands back the three
-// flag words rather than a list to search.
-const CLIPPED_REDRAWS = Clutter.DrawDebugFlag.DISABLE_CLIPPED_REDRAWS;
-
-function addClippedRedrawsFlag() {
-  if (Clutter.add_debug_flags)
-    Clutter.add_debug_flags(0, CLIPPED_REDRAWS, 0);
-  else
-    Meta.add_clutter_debug_flags(null, CLIPPED_REDRAWS, null);
-}
-
-function removeClippedRedrawsFlag() {
-  if (Clutter.remove_debug_flags)
-    Clutter.remove_debug_flags(0, CLIPPED_REDRAWS, 0);
-  else
-    Meta.remove_clutter_debug_flags(null, CLIPPED_REDRAWS, null);
-}
-
-function clippedRedrawsAlreadyOff() {
-  if (Clutter.get_debug_flags) {
-    const [, drawFlags] = Clutter.get_debug_flags();
-    return (drawFlags & CLIPPED_REDRAWS) != 0;
-  }
-  return Meta.get_clutter_debug_flags().includes(CLIPPED_REDRAWS);
-}
-
-const BLUR_EFFECT = 'customOSD-dynamic';
-
-// GNOME 50 replaced OsdWindowManager.show(monitorIndex, ...), where -1 meant
-// every monitor, with show(icon, label, {[index]: {level, maxLevel}}) and a
-// showAll() for the every-monitor case.
-function showOnAllMonitors(icon, label, level, maxLevel) {
-  if (OsdWindowManager.showAll)
-    OsdWindowManager.showAll(icon, label, level, maxLevel);
-  else
-    OsdWindowManager.show(-1, icon, label, level, maxLevel);
-}
-
 export default class CustomOSDExtension extends Extension {
   constructor(metadata) {
     super(metadata);
@@ -86,11 +42,11 @@ export default class CustomOSDExtension extends Extension {
   }
 
   _showOSD(osd) {
-    if (osd == "Test OSD")
-      showOnAllMonitors(this._custOSDIcon, _("Custom OSD"), 1.0, 1.0);
+    if (osd == "Test OSD") 
+      OsdWindowManager.show(-1, this._custOSDIcon, _("Custom OSD"), 1.0, 1.0);
     if (osd == "Clock OSD") {
       let clock = new GnomeDesktop.WallClock();
-      showOnAllMonitors(this._timeOSDIcon, clock.clock);
+      OsdWindowManager.show(-1, this._timeOSDIcon, clock.clock);
     }
     if (osd == "Command OSD") {
       let cmdosd = this._settings.get_string('showosd');
@@ -100,9 +56,9 @@ export default class CustomOSDExtension extends Extension {
       let level = parseFloat(cmdosd[3]);
       icon? icon = Gio.ThemedIcon.new_with_default_fallbacks(icon) : icon = this._custOSDIcon;
       if (level!=0 && !level)
-        showOnAllMonitors(icon, label);
+        OsdWindowManager.show(-1, icon, label);
       else
-        showOnAllMonitors(icon, label, level, 1.0);
+        OsdWindowManager.show(-1, icon, label, level, 1.0);
     }
   }
   
@@ -362,27 +318,17 @@ export default class CustomOSDExtension extends Extension {
       
       // DYNAMIC BLUR
       else if (bgeffect == "dynamic-blur") {
-        // Upstream drops the background entirely here. Keeping the translucent
-        // fill is what makes this read as glass rather than as a smudge.
-        //
-        // This blur covers the actor's bounding box and knows nothing about
-        // border-radius, so the pill sits in a square patch of it. That is why
-        // the preset ships bg-effect='none' and lets Blur My Shell's popup
-        // component blur the OSD instead: it clips to the corner radius, on
-        // every GPU, and it is maintained upstream.
-        let effect = osdW._hbox.get_effect(BLUR_EFFECT);
-        if (!effect) {
-          effect = new Shell.BlurEffect({name: BLUR_EFFECT});
-          osdW._hbox.add_effect_with_name(BLUR_EFFECT, effect);
+        hboxSty += `box-shadow: none; background-color: transparent; `;
+        osdW._hbox.effect = new Shell.BlurEffect({name: 'customOSD-dynamic'});
+        const effect = osdW._hbox.get_effect('customOSD-dynamic');
+        if (effect) {
+          effect.set({
+              brightness: 0.8,
+              sigma: 25,
+              radius: 25,
+              mode: Shell.BlurMode.BACKGROUND, 
+          });
         }
-        // Shell 18 (GNOME 50) dropped ShellBlurEffect:sigma — radius is the
-        // only knob left, and effect.set() throws on a name it cannot find,
-        // which would take the whole extension down with it.
-        effect.set({
-            brightness: 0.8,
-            radius: 25,
-            mode: Shell.BlurMode.BACKGROUND,
-        });
       }
 
       // GLASS OR WOOD RAW OR WOOD POLISHED
@@ -400,9 +346,11 @@ export default class CustomOSDExtension extends Extension {
       }
 
       if (bgeffect != "dynamic-blur") {
-        if (osdW._hbox.get_effect(BLUR_EFFECT))
-          osdW._hbox.remove_effect_by_name(BLUR_EFFECT);
-      }
+        const effect = osdW._hbox.get_effect('customOSD-dynamic');
+        if (effect) {
+          osdW._hbox.remove_effect_by_name('customOSD-dynamic');
+        }
+      }      
       
       osdW._hbox.style = hboxSty;
 
@@ -462,11 +410,13 @@ export default class CustomOSDExtension extends Extension {
       if (osdW._hideTimeoutId)
         GLib.source_remove(osdW._hideTimeoutId);
 
-      if (osdW._hbox.get_effect(BLUR_EFFECT))
-        osdW._hbox.remove_effect_by_name(BLUR_EFFECT);
+      const effect = osdW._hbox.get_effect('customOSD-dynamic');
+      if (effect) {
+        osdW._hbox.remove_effect_by_name('customOSD-dynamic');
+      }
 
       if (osdW._blurTimeoutId) {
-        removeClippedRedrawsFlag();
+        Meta.remove_clutter_debug_flags(null, Clutter.DrawDebugFlag.DISABLE_CLIPPED_REDRAWS, null);
         GLib.source_remove(osdW._blurTimeoutId);
         osdW._blurTimeoutId = null;
       }
@@ -512,7 +462,13 @@ export default class CustomOSDExtension extends Extension {
 
     // Check if Clipped Redraws flag is set externally (e.g. by Blur My Shell)
     this.redrawFlagTimeoutId = setTimeout( () => {
-      this.isClippedRedrawsSet = clippedRedrawsAlreadyOff();
+      const enabledFlags = Meta.get_clutter_debug_flags(); // console.log(enabledFlags);
+      if (enabledFlags.includes(Clutter.DrawDebugFlag.DISABLE_CLIPPED_REDRAWS)) {
+          this.isClippedRedrawsSet = true;
+      }
+      else {
+          this.isClippedRedrawsSet = false;
+      }
     }, 2000);
 
  
@@ -616,8 +572,8 @@ export default class CustomOSDExtension extends Extension {
 
         this._hbox.style += ` border-radius: ${br1*hbxH/2/100}px ${br2*hbxH/2/100}px;`;
 
-        let hbxW = this._hbox.width;
-
+        let hbxW = this._hbox.width; 
+        
         if(bgeffect == 'progress-ring') {
           custOSD.progressRing = true;
           custOSD.height = hbxH;
@@ -645,14 +601,14 @@ export default class CustomOSDExtension extends Extension {
         let transY = -v_percent * (monitor.height - hbxH)/100.0;
         this._hbox.translation_y = transY;
 
-        const effect = this._hbox.get_effect(BLUR_EFFECT);
+        const effect = this._hbox.get_effect('customOSD-dynamic');
         if (effect) {
           if (!this._blurTimeoutId && !custOSD.isClippedRedrawsSet) {
             const hide_delay = custOSD._settings.get_double("delay");
-            addClippedRedrawsFlag();
+            Meta.add_clutter_debug_flags(null, Clutter.DrawDebugFlag.DISABLE_CLIPPED_REDRAWS, null);
             this._blurTimeoutId = GLib.timeout_add(
-              GLib.PRIORITY_DEFAULT, hide_delay, () => {
-                removeClippedRedrawsFlag();
+              GLib.PRIORITY_DEFAULT, hide_delay, () => { 
+                Meta.remove_clutter_debug_flags(null, Clutter.DrawDebugFlag.DISABLE_CLIPPED_REDRAWS, null);
                 GLib.source_remove(this._blurTimeoutId);
                 this._blurTimeoutId = null;
               });

@@ -48,7 +48,16 @@ export var FileItem = class extends desktopIconItem.desktopIconItem {
         this.stackUnique = false;
         this._realizeId = 0;
 
-        this._savedCoordinates = this._readCoordinatesFromAttribute(fileInfo, 'metadata::nautilus-icon-position');
+        this._savedCoordinates = this._readCoordinatesFromAttribute(fileInfo, 'metadata::nautilus-icon-position2');
+        if (this._savedCoordinates === null) {
+            this._savedCoordinates = this._readCoordinatesFromAttribute(fileInfo, 'metadata::nautilus-icon-position');
+        } else {
+            const primaryMonitor = this._desktopManager.getPrimaryMonitor();
+            if (primaryMonitor !== null) {
+                this._savedCoordinates[0] += primaryMonitor.x;
+                this._savedCoordinates[1] += primaryMonitor.y;
+            }
+        }
         this._dropCoordinates = this._readCoordinatesFromAttribute(fileInfo, 'metadata::nautilus-drop-position');
 
         this._createIconActor(Gtk.AccessibleRole.LABEL);
@@ -283,14 +292,17 @@ export var FileItem = class extends desktopIconItem.desktopIconItem {
 
     _readCoordinatesFromAttribute(fileInfo, attribute) {
         let savedCoordinates = fileInfo.get_attribute_as_string(attribute);
-        if ((savedCoordinates !== null) && (savedCoordinates !== '')) {
-            savedCoordinates = savedCoordinates.split(',');
-            if (savedCoordinates.length >= 2) {
-                if (!isNaN(savedCoordinates[0]) && !isNaN(savedCoordinates[1]))
-                    return [Number(savedCoordinates[0]), Number(savedCoordinates[1])];
-            }
-        }
-        return null;
+        if ((savedCoordinates === null) || (savedCoordinates === ''))
+            return null;
+
+        savedCoordinates = savedCoordinates.split(',');
+        if (savedCoordinates.length < 2)
+            return null;
+
+        if (isNaN(savedCoordinates[0]) || isNaN(savedCoordinates[1]))
+            return null;
+
+        return [Number(savedCoordinates[0]), Number(savedCoordinates[1])];
     }
 
     _doLabelSizeAllocated() {
@@ -436,8 +448,10 @@ export var FileItem = class extends desktopIconItem.desktopIconItem {
             return;
         }
 
-        if (this._isAppImageFile)
+        if (this._isAppImageFile) {
             this._launchAppImageFile(context, fileList);
+            return;
+        }
 
 
         if (this._isDirectory) {
@@ -967,10 +981,15 @@ export var FileItem = class extends desktopIconItem.desktopIconItem {
             const info = new Gio.FileInfo();
             if (pos !== null) {
                 this._savedCoordinates = [pos[0], pos[1]];
-                info.set_attribute_string('metadata::nautilus-icon-position', `${pos[0]},${pos[1]}`);
+                const primaryMonitor = this._desktopManager.getPrimaryMonitor();
+                const primaryX = primaryMonitor.x;
+                const primaryY = primaryMonitor.y;
+                info.set_attribute_string('metadata::nautilus-icon-position', '');
+                info.set_attribute_string('metadata::nautilus-icon-position2', `${pos[0] - primaryX},${pos[1] - primaryY}`);
             } else {
                 this._savedCoordinates = null;
                 info.set_attribute_string('metadata::nautilus-icon-position', '');
+                info.set_attribute_string('metadata::nautilus-icon-position2', '');
             }
             this.file.set_attributes_from_info(info, Gio.FileQueryInfoFlags.NONE, null);
         } catch (e) {

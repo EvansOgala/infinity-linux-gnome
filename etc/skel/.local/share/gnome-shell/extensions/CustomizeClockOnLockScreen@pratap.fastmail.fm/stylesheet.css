@@ -2,6 +2,10 @@
     spacing: 1em;
 }
 
+.unlock-dialog-clock .unlock-dialog-clock-hint {
+    margin-top: 0;
+}
+
 .unlock-dialog-analog-clock {
     min-width: 180px;
     min-height: 180px;

@@ -124,12 +124,12 @@ navigation: widget
 strings:
     productName:         "Infinity Linux"
     shortProductName:    infinity-linux
-    version:             2026.8.2
-    shortVersion:        2026.8.2
+    version:             2027.1.1
+    shortVersion:        2027.1.1
     versionedName:       Infinity Linux
     shortVersionedName:  Infinity Linux
     bootloaderEntryName: infinity
-    productUrl:          https://nyarchlinux.moe
+    productUrl:          https://infinity-linux-arch.github.io
 #   supportUrl:          https://sourceforge.net/projects/ezarch/
 #   knownIssuesUrl:      https://sourceforge.net/projects/ezarch/
 #   releaseNotesUrl:     https://sourceforge.net/projects/ezarch/

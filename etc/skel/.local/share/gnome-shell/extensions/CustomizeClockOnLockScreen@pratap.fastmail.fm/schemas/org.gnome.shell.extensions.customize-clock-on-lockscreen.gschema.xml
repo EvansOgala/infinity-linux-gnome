@@ -84,6 +84,13 @@
       <description></description>
     </key>
 
+    <key name="command-refresh-interval" type="i">
+      <default>0</default>
+      <range min="0" max="3600"></range>
+      <summary>Command refresh interval</summary>
+      <description>Interval in seconds to refresh command output while locked (0 disables periodic refresh)</description>
+    </key>
+
     <key name="custom-time-text" type="s">
       <default>''</default>
       <summary>customize clock format</summary>
@@ -148,6 +155,39 @@
 
     <key name="hint-font-style" type="s">
       <default>'Default'</default>
+    </key>
+
+    <key name="stack-position" type="s">
+      <default>'center'</default>
+      <summary>Stack position</summary>
+      <description>Position of the clock and unlock prompt stack on the lock screen</description>
+    </key>
+
+    <key name="center-password-prompt" type="b">
+      <default>false</default>
+      <summary>Keep password prompt centered</summary>
+      <description>Keep the unlock password prompt centered while positioning only the clock</description>
+    </key>
+
+    <key name="stack-padding-x" type="i">
+      <default>48</default>
+      <range min="0" max="500"></range>
+      <summary>Horizontal stack padding</summary>
+      <description>Distance in pixels from the left or right edge</description>
+    </key>
+
+    <key name="stack-padding-y" type="i">
+      <default>48</default>
+      <range min="0" max="500"></range>
+      <summary>Vertical stack padding</summary>
+      <description>Distance in pixels from the top or bottom edge</description>
+    </key>
+
+    <key name="clock-spacing" type="i">
+      <default>16</default>
+      <range min="0" max="100"></range>
+      <summary>Clock element spacing</summary>
+      <description>Vertical gap in pixels between lock screen clock elements</description>
     </key>
 
   </schema>
