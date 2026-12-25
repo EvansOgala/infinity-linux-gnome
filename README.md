@@ -68,19 +68,17 @@ sudo chown -R $USER out/
 
 <b>Supported:</b>
 
-- Legacy BIOS
-- UEFI
+- Legacy BIOS (syslinux/grub)
+- UEFI (grub)
 
 ### Desktop Environment
 
 <b>Default desktop:</b>
 
-- KDE Plasma
-- GNOME (quarterly release, it's best u use Plasma instead)
+- GNOME
 
 <b>Display manager:</b>
 
-- SDDM
 - GDM (for GNOME)
 
 ### Verification
