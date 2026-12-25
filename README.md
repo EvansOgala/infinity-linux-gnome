@@ -9,26 +9,26 @@
 
 <img src="https://raw.githubusercontent.com/EvansOgala/infinity-linux-gnome/refs/heads/main/screenshots/gnome.png"></img>
 <h4> Features: </h4>
-- GNOME desktop environment
-- Calamares installer
-- NetworkManager networking
-- PipeWire audio stack
-- Flatpak support
-- Plasma Vault integration
-- BIOS and UEFI boot modes
+<li>GNOME desktop environment</li>
+<li>Calamares installer</li>
+<li>NetworkManager networking</li>
+<li>PipeWire audio stack</li>
+<li>Flatpak support</li>
+<li>Plasma Vault integration</li>
+<li>BIOS and UEFI boot modes</li>
 
 <h5> Please Note: getty was used in the autologin process. DON'T TAMPER WITH IT UNLESS YOU KNOW WHAT YOU ARE DOING.</h5>
 
 ## Repository Layout
-etc/            ---- System configuration
-usr/            ---- Wallpapers, icons, launchers, branding
-grub/           ---- GRUB bootloader configuration
-syslinux/       ---- BIOS bootloader configuration
-efiboot/        ---- UEFI bootloader configuration
-opt/ezrepo/     ---- Local package repository
-packages.x86_64 ---- Package list
-profiledef.sh   ---- ArchISO profile configuration
-steps.sh        ---- Automated build script
+<li>etc/            ---- System configuration</li>
+<li>usr/            ---- Wallpapers, icons, launchers, branding</li>
+<li>grub/           ---- GRUB bootloader configuration</li>
+<li>syslinux/       ---- BIOS bootloader configuration</li>
+<li>efiboot/        ---- UEFI bootloader configuration</li>
+<li>opt/ezrepo/     ---- Local package repository</li>
+<li>packages.x86_64 ---- Package list</li>
+<li>profiledef.sh   ---- ArchISO profile configuration</li>
+<li>steps.sh        ---- Automated build script</li>
 
 <h2>WARNING: XZ compression is used here for the airootfs, so if ur processor can't handle xz, please switch to zstd.</h2>
 
