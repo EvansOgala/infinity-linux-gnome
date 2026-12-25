@@ -8,7 +8,7 @@
 [![Download infinity-linux](https://a.fsdn.com/con/app/sf-download-button)](https://sourceforge.net/projects/infinity-linux/files/latest/download)
 
 <h4> Features: </h4>
-- KDE Plasma / GNOME  desktop environment
+- GNOME desktop environment
 - Calamares installer
 - NetworkManager networking
 - PipeWire audio stack
@@ -21,16 +21,19 @@
 (username/password)
 
 ## Repository Layout
-etc/            System configuration
-usr/            Wallpapers, icons, launchers, branding
-grub/           GRUB bootloader configuration
-syslinux/       BIOS bootloader configuration
-efiboot/        UEFI bootloader configuration
-opt/ezrepo/     Local package repository
-packages.x86_64 Package list
-profiledef.sh   ArchISO profile configuration
-steps.sh        Automated build script
-Requirements
+etc/            ---- System configuration
+usr/            ---- Wallpapers, icons, launchers, branding
+grub/           ---- GRUB bootloader configuration
+syslinux/       ---- BIOS bootloader configuration
+efiboot/        ---- UEFI bootloader configuration
+opt/ezrepo/     ---- Local package repository
+packages.x86_64 ---- Package list
+profiledef.sh   ---- ArchISO profile configuration
+steps.sh        ---- Automated build script
+
+<h2>WARNING: XZ compression is used here for the airootfs, so if ur processor can't handle xz, please switch to zstd.</h2>
+
+## Requirements
 
 ### Build host:
 
