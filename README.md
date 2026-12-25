@@ -60,7 +60,10 @@ sudo ./steps.sh
 <b>The generated ISO will appear in:</b>
 
 out/
-
+<p>Make sure to run this command before copying out of the folder:</p>
+```bash
+sudo chown -R $USER out/
+```
 ### Boot Support
 
 <b>Supported:</b>
